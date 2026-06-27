@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Evening For You</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #721c24;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            width: 100vw;
+            background: linear-gradient(135deg, #d81b60 0%, #880e4f 100%);
+            padding: 20px;
+            position: relative;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        /* Floating Love Emojis Background */
+        .emoji-bg {
+            position: absolute;
+            font-size: 24px;
+            pointer-events: none;
+            user-select: none;
+            animation: float 6s ease-in-out infinite alternate;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 0.4; }
+            100% { transform: translateY(-50px) rotate(20deg); opacity: 0.9; }
+        }
+
+        /* Container Styling */
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            border-radius: 20px;
+            padding: 40px 30px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        h2 {
+            color: #fff;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+            font-size: 1.8rem;
+            line-height: 1.5;
+        }
+
+        /* Ribbon Styles for Page 1 */
+        .ribbon-wrapper {
+            position: relative;
+            margin-top: 30px;
+            cursor: pointer;
+        }
+
+        .ribbon {
+            background: #fff;
+            color: #d81b60;
+            font-weight: bold;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: 2px solid #ffb6c1;
+        }
+
+        .ribbon:hover {
+            transform: scale(1.05);
+            background: #ffb6c1;
+            color: #fff;
+        }
+
+        /* Choice Boxes for Page 2 */
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .choice-btn {
+            background-color: #ff69b4;
+            color: white;
+            border: 2px solid #fff;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .choice-btn:hover {
+            transform: scale(1.1);
+            background-color: #ff1493;
+        }
+
+        /* Page 3 Styles */
+        .top-statement {
+            color: #ffe4e1;
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            border-bottom: 1px dashed rgba(255,255,255,0.3);
+            padding-bottom: 20px;
+        }
+
+        .shayari-box {
+            color: #fff;
+            text-align: left;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .shayari-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .shayari-box::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .shayari-para {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .shayari-para:first-of-type {
+            font-weight: bold;
+            color: #ffb6c1;
+            font-size: 1.3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1 -->
+    <div id="page1" class="page active">
+        <div class="card">
+            <h2>Do you surely want to open it? 🤔💗✨</h2>
+            <div class="ribbon-wrapper" onclick="nextPage(2)">
+                <div class="ribbon">🎗️ CLICK TO OPEN 🎗️</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2" class="page">
+        <div class="card">
+            <h2>There is risk you will fall in love with me you can control💘💝 phele bata rhaa hu , Abhi bhi kholengi aap? 🤔💬</h2>
+            <div class="btn-container">
+                <button class="choice-btn" onclick="nextPage(3)">YES</button>
+                <button class="choice-btn" onclick="alert('No is not an option! 😉❌ Try again!')">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div id="page3" class="page">
+        <div class="card" style="max-width: 700px; text-align: left;">
+            <div class="top-statement">
+                "Tu dekh kal jo lengha dikhya na woh phen ke sapne mei aayi mei tereko dekh rhaa thaa usmei aapne khaa... <br><br>
+                <b>bol kyu nhi rhee kuch aap Aryan , mei aachi nahi lag rhii ky? 🥺👗✨</b><br><br>
+                meine kha ki........" 👇❤️
+            </div>
+            
+            <div class="shayari-box">
+                <div class="shayari-para">Kyu mei achi nhi lagti? 🤔❓</div>
+
+                <div class="shayari-para">
+                    Achi? aap achi nhi ho, woh toh insaan ki banyi hui cheizein hoti hai 🎭🙅‍♂️<br>
+                    aap khoobsurat bhi nhi ho kyuki woh toh bhagwaan ke bnye chand taare lagte hai ✨🌙<br>
+                    Aisa lagta hai jaise jannat se utri koi pari ho 🧚‍♀️👑<br>
+                    Ki aap jaan humari lagti ho, humei kisi se bhi jyda pyri lagti ho 💗💗😘
+                </div>
+
+                <div class="shayari-para">
+                    Aapki tareef karein bhi toh kaise karein hum  yeh soch ke muskurate hai 😏💭<br>
+                    Aapki har ek adaa mein jaadu hai jo humein aashiq bana jate hain 💘🔮<br>
+                    Aapki khushboo se ab humare din aur raat mehakta hai 🌸⏳<br>
+                    Aap door ho kar bhi humare dil ke par dil aapke liye dhadkta hai 💌💗💝😘
+                </div>
+
+                <div class="shayari-para">
+                    Aapko dekhun toh lagta hai ibaadat hai meri 🤲✨<br>
+                    Aapko sochu toh lagta hai chahat hai meri 💭❤️<br>
+                    Aankhein band karun ya kholu is mehfil mein 👁️🌌<br>
+                    Aap hi aap ab toh mujhe har jagah lagti ho 🌍😍
+                </div>
+
+                <div class="shayari-para">
+                    Aapka aana jaise bahaar ka aana hai 🌹🍂<br>
+                    Aapka muskurana jaise koi haseen fasana hai 📖💫<br>
+                    Duniya se ab humein koi matlab nahi raha 🙅‍♂️🗺️<br>
+                    Kyunki aap hi ab humari puri kaaynat lagti ho 🌌❤️
+                </div>
+
+                <div class="shayari-para">
+                    Log dhundte honge jamane mei sabse bhetar 🔍🌍<br>
+                    ki log dhundte honge jamane mei sabse bhetar 🧭🚶‍♂️<br>
+                    Par hum toh aapko paa kar hi pure jamane se be-fikar ho gaye 🥰🔓
+                </div>
+
+                <div class="shayari-para">
+                    Aap achi nhi, khuda ka noor lagti ho ✨😇<br>
+                    Subah ka nasha aur raat ka suroor lagti ho ☕🍷
+                </div>
+
+                <div class="shayari-para">
+                    Chand sa tukra humari lagti ho 🌙🤍<br>
+                    Lagta hai jannat se aayi koi haseen tasveer lagti ho 🖼️✨
+                </div>
+
+                <div class="shayari-para">
+                    Dil ek hi hai jo aapko de diya ❤️🤲<br>
+                    Ab kya jaan bhi aapke naam kar dein? 🫀🕊️<br>
+                    Dil ek hi hai jo aapko de diya 💘🔐<br>
+                    Bolo ab kya khud ko hi nilaam kar dein? 🥀✨
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation Logic
+        function nextPage(pageNum) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page' + pageNum).classList.add('active');
+        }
+
+        // Generate Love Emojis randomly distributed across the screen
+        const loveEmojis = ['💖', '💗', '💝', '❤️', '💕', '🥰', '🌹', '✨', '🦋'];
+        
+        document.querySelectorAll('.page').forEach(page => {
+            for (let i = 0; i < 20; i++) {
+                const span = document.createElement('span');
+                span.classList.add('emoji-bg');
+                span.innerText = loveEmojis[Math.floor(Math.random() * loveEmojis.length)];
+                
+                // Random position positioning
+                span.style.left = Math.random() * 95 + "vw";
+                span.style.top = Math.random() * 90 + "vh";
+                
+                // Randomize animation delays for staggered natural movement
+                span.style.animationDelay = Math.random() * 4 + "s";
+                span.style.fontSize = (Math.random() * 15 + 15) + "px";
+                
+                page.appendChild(span);
+            }
+        });
+    </script>
+</body>
+</html>
